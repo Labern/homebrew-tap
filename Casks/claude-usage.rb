@@ -1,4 +1,4 @@
-cask "usage" do
+cask "claude-usage" do
   version "1.0.0"
   sha256 "ec8f3f9eb6109e40d61e4ba49630f6926744173008d504b3b5271d2b1d328324"
 
