@@ -9,6 +9,4 @@ cask "usage" do
 
   app "ClaudeUsageMonitor/Usage.app", target: "Usage.app"
 
-  # Ad-hoc signed; suppress quarantine to avoid Gatekeeper block on first launch
-  quarantine false
 end
