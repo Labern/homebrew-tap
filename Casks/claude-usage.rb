@@ -1,12 +1,13 @@
 cask "claude-usage" do
-  version "1.0.0"
-  sha256 "ec8f3f9eb6109e40d61e4ba49630f6926744173008d504b3b5271d2b1d328324"
+  version "1.0.0,ae7de90"
+  sha256 "18d1047702cee8ba4402ae0236568c292796e8d50df4c0113b2a487438acc090"
 
-  url "https://github.com/Labern/usage/releases/download/v#{version}/Usage-#{version}.zip"
+  url "https://paradoxica.co.uk/usage/download/Usage-#{version.csv.first}-mac.dmg"
   name "Usage"
   desc "Claude plan usage monitor for the macOS menu bar"
-  homepage "https://github.com/Labern/usage"
+  homepage "https://paradoxica.co.uk/usage/"
 
-  app "ClaudeUsageMonitor/Usage.app", target: "Usage.app"
+  depends_on arch: :arm64
 
+  app "Usage.app"
 end
