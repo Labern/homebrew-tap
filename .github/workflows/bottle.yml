@@ -1,0 +1,25 @@
+# Builds, tests and bottles a formula on clean machines. Run by hand: gh workflow run bottle.yml -f formula=parser
+name: bottle
+on:
+  workflow_dispatch:
+    inputs:
+      formula: {required: true, default: parser}
+permissions: {contents: read}
+jobs:
+  bottle:
+    strategy:
+      fail-fast: false
+      matrix: {os: [macos-26, macos-15, macos-15-intel, ubuntu-latest, ubuntu-24.04-arm]}
+    runs-on: ${{ matrix.os }}
+    env: {FORMULA: "${{ inputs.formula }}", HOMEBREW_NO_INSTALL_CLEANUP: 1}
+    steps:
+      - run: |
+          test -x /home/linuxbrew/.linuxbrew/bin/brew && echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH" || true
+      - run: brew install --build-bottle "labern/tap/$FORMULA"
+      - run: brew test "labern/tap/$FORMULA"
+      - run: |
+          V=$(brew list --versions "$FORMULA" | awk '{print $2}')
+          brew bottle --json --no-rebuild --root-url="https://github.com/Labern/homebrew-tap/releases/download/$FORMULA-$V" "labern/tap/$FORMULA"
+          for f in *.bottle*.json; do cat "$f"; done
+      - uses: actions/upload-artifact@v4
+        with: {name: "bottle-${{ matrix.os }}", path: "*.bottle*"}
