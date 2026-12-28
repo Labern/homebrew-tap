@@ -4,6 +4,13 @@ class Parser < Formula
   url "https://github.com/Labern/parser/archive/refs/tags/v1.0.0.tar.gz"
   sha256 "54e509d4a60a79d660cc664a4bd5ccc45d58759b05abf5db8613cb93c38275ca"
 
+  bottle do
+    root_url "https://github.com/Labern/homebrew-tap/releases/download/parser-1.0.0"
+    sha256 cellar: :any, arm64_sequoia: "e71831fa9ca13fbcc89682344750636d8a9871b8be7b2a8eb4c293bd4e45843b"
+    sha256 cellar: :any, arm64_linux:   "f33cc41a36bb7717de81585020adf8ca11892aacaa4f98dc70ac0bd5a2b8ca5d"
+    sha256 cellar: :any, x86_64_linux:  "ff532f1b1abb3d7250a8841dd953afcd757b73548f11266f76be6e7a084e0408"
+  end
+
   depends_on "clang-format"
   depends_on "python@3.15"
 

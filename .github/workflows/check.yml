@@ -1,0 +1,17 @@
+# What a stranger gets: the one line from the guide on a clean machine, then a book.
+name: check
+on: {workflow_dispatch: }
+permissions: {contents: read}
+jobs:
+  check:
+    strategy: {fail-fast: false, matrix: {os: [macos-15, macos-26, ubuntu-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: test -x /home/linuxbrew/.linuxbrew/bin/brew && echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH" || true
+      - run: brew install labern/tap/parser
+      - run: |
+          curl -sLo make_ugly.py https://raw.githubusercontent.com/Labern/parser/main/example/make_ugly.py
+          python3 -m venv v && v/bin/pip -q install reportlab && v/bin/python make_ugly.py
+          mv ugly.pdf name_of_book.pdf && parser name_of_book.pdf
+          grep -F 'for (int i = 0; i != v.size(); ++i)' name_of_book/light/name_of_book.md
+      - run: brew uninstall parser
